@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance Report</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container wide">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+    <h2>📋 Attendance Report</h2>
+    <a href="/"><button style="width:auto; padding:10px 20px;">← Back to Camera</button></a>
+  </div>
+
+  <!-- Summary -->
+  <div class="stats-bar" style="margin-bottom:25px;">
+    <div class="stat-box">
+      <div class="stat-number">{{ count }}</div>
+      <div class="stat-label">Present Today</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">{{ today }}</div>
+      <div class="stat-label">Date</div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  {% if records %}
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Student Name</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+      </tr>
+      {% for r in records %}
+      <tr>
+        <td>{{ r['id'] }}</td>
+        <td>{{ r['student_name'] }}</td>
+        <td>{{ r['date'] }}</td>
+        <td>{{ r['time'] }}</td>
+        <td><span class="badge badge-resolved">{{ r['status'] }}</span></td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <div style="text-align:center; padding:40px; color:#888;">
+      <p style="font-size:18px;">No attendance marked yet today.</p>
+      <p>Stand in front of the camera to mark attendance.</p>
+    </div>
+  {% endif %}
+
+</div>
+</body>
+</html>

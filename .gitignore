@@ -1,0 +1,21 @@
+# Environments
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets
+.env
+
+# Known face images (personal photos - don't commit real student data)
+known_faces/*
+!known_faces/.gitkeep
+
+# OS/editor junk
+.DS_Store
+.vscode/
+*.log

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance System</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container wide">
+
+  <!-- Header -->
+  <div class="header">
+    <h2>📸 Face Recognition Attendance System</h2>
+    <p style="color:#555; margin-top:6px;">Attendance is marked automatically when a face is detected</p>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-box">
+      <div class="stat-number">{{ total_faces }}</div>
+      <div class="stat-label">Registered Students</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">{{ today_count }}</div>
+      <div class="stat-label">Marked Today</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">{{ known_names | length }}</div>
+      <div class="stat-label">Faces Loaded</div>
+    </div>
+  </div>
+
+  <!-- Camera Feed -->
+  <div style="text-align:center; margin:25px 0;">
+    <img src="/video_feed"
+         style="width:640px; height:480px; border:4px solid #1F4E79;
+                border-radius:10px; background:#000;">
+    <p style="color:#888; font-size:13px; margin-top:8px;">
+      Live Camera Feed — Face names appear on detection
+    </p>
+  </div>
+
+  <!-- Registered Students -->
+  <div style="background:#f5f9ff; padding:20px; border-radius:8px; margin-bottom:20px;">
+    <h3 style="margin-bottom:12px;">👥 Registered Students</h3>
+    {% if known_names %}
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        {% for name in known_names %}
+          <span class="name-tag">{{ name }}</span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color:#888;">No faces registered yet. Add photos to the <strong>known_faces/</strong> folder.</p>
+    {% endif %}
+  </div>
+
+  <!-- Action Buttons -->
+  <div style="display:flex; gap:12px; justify-content:center;">
+    <a href="/report">
+      <button style="width:auto; padding:12px 30px;">📋 View Today's Report</button>
+    </a>
+    <a href="/clear">
+      <button style="width:auto; padding:12px 30px;" class="secondary">🔄 Reset Session</button>
+    </a>
+  </div>
+
+</div>
+</body>
+</html>
